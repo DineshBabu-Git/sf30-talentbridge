@@ -69,6 +69,26 @@ This project will progressively develop into a recruitment application for manag
 - Created an Open Jobs list view filtered by Status equals Open.
 - Verified that Job Openings appear in the related list of their respective client Accounts.
 
+### Screenshots
+
+#### Screenshot 1 — Custom Object
+<img width="1920" height="875" alt="Day02_Custom_Object" src="https://github.com/user-attachments/assets/9616b823-bb21-443c-8d59-c75da57b1741" />
+
+#### Screenshot 2 — Custom Fields
+<img width="1920" height="836" alt="Day02_Custom_Fields" src="https://github.com/user-attachments/assets/d0fd1a83-2cb4-4dd8-8abd-d6d1548e20de" />
+
+#### Screenshot 3 — All Job Openings
+<img width="1918" height="621" alt="Day02_All_Job_Openings" src="https://github.com/user-attachments/assets/ac9dae05-e087-4241-a329-644f39e632b8" />
+
+#### Screenshot 4 — Open Jobs List View
+<img width="1920" height="561" alt="Day02_Open_Jobs" src="https://github.com/user-attachments/assets/dfdbb32b-6047-44d5-926f-257d0d916711" />
+
+#### Screenshot 5 — Nimbus Software Relationship
+<img width="1323" height="822" alt="Day02_Nimbus_Relationship" src="https://github.com/user-attachments/assets/85183ece-42a2-476f-b35d-13f1f5ed288f" />
+
+#### Screenshot 6 — Orbit Fintech Relationship
+<img width="1323" height="821" alt="Day02_Orbit_Relationship" src="https://github.com/user-attachments/assets/56cb2399-62c8-4916-9275-50420514956b" />
+
 ### What I learned
 
 - When to create a Salesforce custom object instead of reusing a standard object.
