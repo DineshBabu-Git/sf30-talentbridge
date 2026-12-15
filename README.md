@@ -43,3 +43,49 @@ Building a recruitment management application using Salesforce Developer Edition
 - Organization Edition determines available Salesforce features and limits.
 - Data storage and file storage are separate resources.
 - Timezone configuration matters when coordinating business activities.
+
+### Business context
+
+TalentBridge is a fictional Hyderabad-based staffing agency that recruits IT professionals for client companies.
+This project will progressively develop into a recruitment application for managing clients, candidates, job openings, and recruitment activities.
+
+---
+
+## Day 2 — Job Openings
+
+**Objective:** Create the first custom Salesforce object for managing TalentBridge recruitment requirements.
+
+### What I built
+
+- Created a custom object named **Job Opening** (`Job_Opening__c`).
+- Configured the record name as Job Title.
+- Created a Lookup Relationship between Job Opening and Account using `Client__c`.
+- Created a Status picklist (`Status__c`) with Open, On Hold, and Closed values. Set Open as the default.
+- Created a Min Experience number field (`Min_Experience__c`) with 2 digits and 1 decimal place.
+- Created three Job Opening records:
+  - Salesforce Developer — Nimbus Software — Open — 2 years.
+  - QA Engineer — Orbit Fintech — Open — 1 year.
+  - Java Lead — Nimbus Software — Closed — 6 years.
+- Created an Open Jobs list view filtered by Status equals Open.
+- Verified that Job Openings appear in the related list of their respective client Accounts.
+
+### What I learned
+
+- When to create a Salesforce custom object instead of reusing a standard object.
+- The difference between standard and custom fields.
+- How Lookup Relationships connect custom objects to standard objects.
+- How picklists provide controlled choices for business data.
+- How list views help users filter and organize records.
+- The difference between a field's label and its API name.
+
+### Business context
+
+TalentBridge needs a centralized system to manage job requirements received from its client companies. The Job Opening object provides a structured way to track positions, clients, required experience, and recruitment status.
+
+### Next step
+
+Day 3 — Continue building the TalentBridge recruitment application.
+
+---
+
+*Part of the #PermiesIntelliSF30 challenge.*
