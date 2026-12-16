@@ -124,6 +124,7 @@ Show all three candidates: Priya Sharma, Arjun Reddy and Sneha Rao, including th
 
 #### Screenshot 2 — Application Object Relationships
 <img width="1915" height="827" alt="Day03_Application_Object_Config" src="https://github.com/user-attachments/assets/c4450946-6707-4d6f-b128-32c92b7aa1a6" />
+
 Show the Application object's two Master-Detail fields:
 - Job Opening
 - Candidate
@@ -135,12 +136,14 @@ Show the three Application records with their Candidate, Job Opening and Stage v
 
 #### Screenshot 4 — Applicant Count Roll-Up Summary Configuration
 <img width="1920" height="940" alt="Day03_Applicant_Count_Roll-Up _Summary_Config" src="https://github.com/user-attachments/assets/052ad7e1-8a4b-4a11-a4f4-a3a872d99ab0" />
+
 Show the Applicant Count field configuration on Job Opening, including:
 - Summarized Object: Applications
 - Roll-Up Type: COUNT
 
 #### Screenshot 5 — Final Result — Applicant Count
 <img width="1920" height="776" alt="Day03_QA_Engineer_Record_Final" src="https://github.com/user-attachments/assets/7c8f8473-f1ab-4102-b036-ed40404f2a71" />
+
 Show the Job Opening records with:
 - Salesforce Developer: 1
 - QA Engineer: 2
@@ -153,10 +156,5 @@ This proves that your Roll-Up Summary works.
 ### Bonus Learning
 A Roll-Up Summary field cannot be created on Account to count Job Openings because the relationship between Account and Job Opening is Lookup, not Master-Detail.
 
-### Next step
-
-Day 4 — Continue building the TalentBridge recruitment application.
-
 ---
 
-*Part of the #PermiesIntelliSF30 challenge.*
