@@ -102,9 +102,60 @@ This project will progressively develop into a recruitment application for manag
 
 TalentBridge needs a centralized system to manage job requirements received from its client companies. The Job Opening object provides a structured way to track positions, clients, required experience, and recruitment status.
 
+---
+
+## Day 3 — Candidates and Applications
+
+### What I Built
+- Created a custom Candidate object with Email, Phone, and Total Experience fields.
+- Created an Application junction object with two Master-Detail relationships: Job Opening and Candidate.
+- Configured the Application Stage picklist with Applied, Screening, Interview, Offered, Hired, and Rejected.
+- Created a Roll-Up Summary field on Job Opening to automatically count related Applications.
+- Created three Candidate records and three Application records.
+
+### Key Learning
+Learned how Salesforce uses junction objects to model many-to-many relationships and how Roll-Up Summary fields automatically aggregate related child records.
+
+### Screenshots
+
+#### Screenshot 1 — Candidate Records
+<img width="1920" height="576" alt="Day03_Candidate_Records" src="https://github.com/user-attachments/assets/95b9247f-940e-4dea-9a82-e84680911ee5" />
+Show all three candidates: Priya Sharma, Arjun Reddy and Sneha Rao, including their Total Experience values.
+
+#### Screenshot 2 — Application Object Relationships
+<img width="1915" height="827" alt="Day03_Application_Object_Config" src="https://github.com/user-attachments/assets/c4450946-6707-4d6f-b128-32c92b7aa1a6" />
+Show the Application object's two Master-Detail fields:
+- Job Opening
+- Candidate
+This demonstrates your junction object.
+
+#### Screenshot 3 — Application Records
+<img width="1919" height="593" alt="Day03_Application_Records" src="https://github.com/user-attachments/assets/4c16be24-b16a-429c-b50d-692d0b9f2aeb" />
+Show the three Application records with their Candidate, Job Opening and Stage values.
+
+#### Screenshot 4 — Applicant Count Roll-Up Summary Configuration
+<img width="1920" height="940" alt="Day03_Applicant_Count_Roll-Up _Summary_Config" src="https://github.com/user-attachments/assets/052ad7e1-8a4b-4a11-a4f4-a3a872d99ab0" />
+Show the Applicant Count field configuration on Job Opening, including:
+- Summarized Object: Applications
+- Roll-Up Type: COUNT
+
+#### Screenshot 5 — Final Result — Applicant Count
+<img width="1920" height="776" alt="Day03_QA_Engineer_Record_Final" src="https://github.com/user-attachments/assets/7c8f8473-f1ab-4102-b036-ed40404f2a71" />
+Show the Job Opening records with:
+- Salesforce Developer: 1
+- QA Engineer: 2
+This proves that your Roll-Up Summary works.
+
+### Validation
+- Salesforce Developer Applicant Count: 1
+- QA Engineer Applicant Count: 2
+
+### Bonus Learning
+A Roll-Up Summary field cannot be created on Account to count Job Openings because the relationship between Account and Job Opening is Lookup, not Master-Detail.
+
 ### Next step
 
-Day 3 — Continue building the TalentBridge recruitment application.
+Day 4 — Continue building the TalentBridge recruitment application.
 
 ---
 
