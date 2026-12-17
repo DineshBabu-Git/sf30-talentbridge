@@ -120,31 +120,31 @@ Learned how Salesforce uses junction objects to model many-to-many relationships
 
 #### Screenshot 1 — Candidate Records
 <img width="1920" height="576" alt="Day03_Candidate_Records" src="https://github.com/user-attachments/assets/95b9247f-940e-4dea-9a82-e84680911ee5" />
-Show all three candidates: Priya Sharma, Arjun Reddy and Sneha Rao, including their Total Experience values.
+Shows all three candidates: Priya Sharma, Arjun Reddy and Sneha Rao, including their Total Experience values.
 
 #### Screenshot 2 — Application Object Relationships
 <img width="1915" height="827" alt="Day03_Application_Object_Config" src="https://github.com/user-attachments/assets/c4450946-6707-4d6f-b128-32c92b7aa1a6" />
 
-Show the Application object's two Master-Detail fields:
+Shows the Application object's two Master-Detail fields:
 - Job Opening
 - Candidate
 This demonstrates your junction object.
 
 #### Screenshot 3 — Application Records
 <img width="1919" height="593" alt="Day03_Application_Records" src="https://github.com/user-attachments/assets/4c16be24-b16a-429c-b50d-692d0b9f2aeb" />
-Show the three Application records with their Candidate, Job Opening and Stage values.
+Shows the three Application records with their Candidate, Job Opening and Stage values.
 
 #### Screenshot 4 — Applicant Count Roll-Up Summary Configuration
 <img width="1920" height="940" alt="Day03_Applicant_Count_Roll-Up _Summary_Config" src="https://github.com/user-attachments/assets/052ad7e1-8a4b-4a11-a4f4-a3a872d99ab0" />
 
-Show the Applicant Count field configuration on Job Opening, including:
+Shows the Applicant Count field configuration on Job Opening, including:
 - Summarized Object: Applications
 - Roll-Up Type: COUNT
 
 #### Screenshot 5 — Final Result — Applicant Count
 <img width="1920" height="776" alt="Day03_QA_Engineer_Record_Final" src="https://github.com/user-attachments/assets/7c8f8473-f1ab-4102-b036-ed40404f2a71" />
 
-Show the Job Opening records with:
+Shows the Job Opening records with:
 - Salesforce Developer: 1
 - QA Engineer: 2
 This proves that your Roll-Up Summary works.
@@ -158,3 +158,45 @@ A Roll-Up Summary field cannot be created on Account to count Job Openings becau
 
 ---
 
+## Day 4 — Rules That Protect the Data
+
+### What I Built
+- Created a Candidate validation rule `Experience_Not_Negative` to prevent negative experience values.
+- Created an Application validation rule `Job_Must_Be_Open` to prevent new applications for closed jobs.
+- Created a cross-object Formula Field `Meets_Experience` with Checkbox return type.
+- Tested both validation rules and verified the formula results for all three Applications.
+
+### Key Learning
+Learned how Salesforce Validation Rules enforce data quality and how cross-object formula fields retrieve and compare values from related records.
+
+### Screenshots
+
+#### Screenshot 1 — Candidate Validation Rule
+<img width="1920" height="1053" alt="Day04_Candidate_Validation_Rule" src="https://github.com/user-attachments/assets/e8a8c025-dbee-42b1-ae47-0bdce65f7dc9" />
+Shows Experience_Not_Negative and its formula.
+
+#### Screenshot 2 — Negative Experience Test
+<img width="1920" height="821" alt="Day04_Negative_Experience_Test" src="https://github.com/user-attachments/assets/0fa8cf49-494a-4b28-8f65-7e3d0cb76f2d" />
+Shows Salesforce rejecting the -2 experience value and displaying the error.
+
+#### Screenshot 3 — Closed Job Validation Rule
+<img width="1920" height="1049" alt="Day04_Closed_Job_Validation_Rule" src="https://github.com/user-attachments/assets/a1e204e8-dad6-4417-acf7-12d74fa6e65d" />
+Shows Job_Must_Be_Open and its formula.
+
+#### Screenshot 4 — Closed Job Test
+<img width="1920" height="1049" alt="Day04_Closed_Job_Validation_Rule" src="https://github.com/user-attachments/assets/2470455d-7385-429a-b5f9-0fa1a2d32206" />
+Shows Salesforce blocking Sneha's new Application for Java Lead.
+
+#### Screenshot 5 — Meets Experience Results
+<img width="1920" height="1042" alt="Day04_Meets_Experience_Results" src="https://github.com/user-attachments/assets/9274c017-bbee-45f6-96ac-ac9f1c14a14f" />
+Shows the three Application records and their TRUE/FALSE results.
+
+### Bonus Learning
+The `ISNEW()` function ensures that the closed-job validation rule blocks new Applications without preventing updates to existing Applications.
+
+### Expected Results
+- Priya Sharma: Meets Experience = TRUE
+- Arjun Reddy: Meets Experience = TRUE
+- Sneha Rao: Meets Experience = FALSE
+
+---
