@@ -184,7 +184,7 @@ Shows Salesforce rejecting the -2 experience value and displaying the error.
 Shows Job_Must_Be_Open and its formula.
 
 #### Screenshot 4 — Closed Job Test
-<img width="1920" height="1049" alt="Day04_Closed_Job_Validation_Rule" src="https://github.com/user-attachments/assets/2470455d-7385-429a-b5f9-0fa1a2d32206" />
+<img width="1918" height="818" alt="Day04_Closed_Job_Test" src="https://github.com/user-attachments/assets/e0032058-c6ec-4309-bac4-58ae5d3dde92" />
 Shows Salesforce blocking Sneha's new Application for Java Lead.
 
 #### Screenshot 5 — Meets Experience Results
