@@ -200,3 +200,53 @@ The `ISNEW()` function ensures that the closed-job validation rule blocks new Ap
 - Sneha Rao: Meets Experience = FALSE
 
 ---
+
+## Day 5 — Recruiters and Hiring Managers
+
+### What I Built
+- Created a Hiring Manager user with the Standard User profile.
+- Configured Field-Level Security on the Application Stage field to make it read-only for Standard Users.
+- Created the TB Hiring Manager permission set with Read access to Job Opening, Candidate and Application.
+- Created the TB Recruiter permission set with Read, Create and Edit access on all three objects and Edit Access to the Stage field.
+- Tested both permission configurations by logging in as the Hiring Manager user.
+
+### Key Learning
+Learned how Field-Level Security controls access to individual fields and how Permission Sets provide additional permissions to selected users without creating multiple profiles.
+
+### Screenshots
+
+#### Screenshot 1 — Hiring Manager User
+<img width="1920" height="1077" alt="Day05_Hiring_Manager_User" src="https://github.com/user-attachments/assets/641a1320-46b3-4821-a83a-b9dc5b436363" />
+Shows the created user with Salesforce license and Standard User profile.
+
+#### Screenshot 2 — Stage Field-Level Security
+<img width="1920" height="1080" alt="Day05_Stage_Field-Level_Security" src="https://github.com/user-attachments/assets/955be967-372e-42a9-bac4-ec18c0ec6d92" />
+Show Standard User with Visible and Read-Only selected.
+
+#### Screenshot 3 — TB Hiring Manager Permission Set
+<img width="40%" alt="Day05_TB_Hiring_Manager_Permission_Set1" src="https://github.com/user-attachments/assets/edfdf348-8dee-4d8f-943d-20d5e5433119" />
+<img width="29%" height="902" alt="Day05_TB_Hiring_Manager_Permission_Set2" src="https://github.com/user-attachments/assets/a4f61226-aa53-4594-aabc-d48646489479" />
+<img width="29%" height="906" alt="Day05_TB_Hiring_Manager_Permission_Set3" src="https://github.com/user-attachments/assets/b80bc089-91de-499b-a86c-279d479b3a89" />
+Shows Read access for Job Opening, Candidate and Application.
+
+#### Screenshot 4 — TB Recruiter Permission Set
+<img width="40%" alt="Day05_TB_Recruiter_Permission_Set1" src="https://github.com/user-attachments/assets/b85d7e80-1f02-4626-b78d-4e3fd0fca90a" />
+<img width="29%" alt="Day05_TB_Recruiter_Permission_Set2" src="https://github.com/user-attachments/assets/dc7cd5b9-dbfc-4abd-aec7-136494dc8817" />
+<img width="29%" alt="Day05_TB_Recruiter_Permission_Set3" src="https://github.com/user-attachments/assets/0f2d2c29-872f-4b51-b23b-b9983e8e049e" />
+
+Shows Read, Create and Edit object permissions and Edit Access for Stage.
+
+#### Screenshot 5 — Real User Permission Test
+<img width="45%" alt="Day05_Real_User_Permission_Test1" src="https://github.com/user-attachments/assets/9ecda2cb-4891-4aa0-996c-0fe3c0ec87b3" />
+<img width="50%" alt="Day05_Real_User_Permission_Test2" src="https://github.com/user-attachments/assets/045c9bf1-b167-468d-bc5a-a185421b6738" />
+Demonstrates Stage read-only under Hiring Manager permissions and editable when Recruiter permissions are added. 
+
+### Bonus Learning
+Permission Sets provide a flexible and scalable way to manage user access without maintaining many different profiles.
+
+### Final Configuration
+- TB Hiring Manager: Assigned
+- TB Recruiter: Removed after testing
+- Final user role: Hiring Manager
+
+---
