@@ -250,3 +250,53 @@ Permission Sets provide a flexible and scalable way to manage user access withou
 - Final user role: Hiring Manager
 
 ---
+
+## Day 6 — Interview Reminders with Flow
+
+### What I Built
+- Created a Record-Triggered Flow on the Application object.
+- Configured the Flow to run when an Application's Stage changes to Interview.
+- Used Create Records to automatically create a Task.
+- Configured the Task with Subject "Schedule interview", High priority, and the related Application.
+- Assigned the Task to the Job Opening owner.
+- Created a Date Formula Resource using `TODAY() + 2` to calculate the Task due date.
+- Activated and tested the Interview Reminder Flow.
+
+### Testing
+- Changed Priya Sharma's Application Stage to Interview and verified that a High-priority Task was created.
+- Saved the Application again without changes and verified that no duplicate Task was created.
+- Debugged Arjun Reddy's Application, which remained at Applied, and verified that the Flow did not create a Task.
+
+### Key Learning
+Learned how Record-Triggered Flows automate business processes and how entry conditions prevent unnecessary or duplicate automation.
+
+### Screenshots
+
+#### Screenshot 1 — Flow Start Configuration
+<img width="1920" height="1065" alt="Day06_Create_Task_Configuration" src="https://github.com/user-attachments/assets/93e8b054-cdf1-4e82-8d42-43ec3e6d8573" />
+Shows Application object, created or updated trigger, Stage = Interview, and the updated-to-meet condition setting.
+
+#### Screenshot 2 — Create Task Configuration
+<img width="1920" height="1080" alt="Day06_Flow_Start_Configuration" src="https://github.com/user-attachments/assets/ddc5aafa-28b7-45b3-8052-92ca682fa84a" />
+Shows Subject, Related To ID, Priority and Assigned To ID.
+
+#### Screenshot 3 — Due Date Formula Resource
+<img width="1920" height="922" alt="Day06_Due_Date_Formula_Resource" src="https://github.com/user-attachments/assets/4da3fcd8-8ba5-421c-bb23-658f49a99748" />
+Shows the Date resource and TODAY() + 2 formula.
+
+#### Screenshot 4 — Activated Flow
+<img width="1899" height="849" alt="Day06_Activated_Flow_Layout" src="https://github.com/user-attachments/assets/4d0c4ce2-262a-4bfb-b6ea-5c7beedf1b8b" />
+Shows the Interview Reminder Flow with Start and Create Records elements.
+
+#### Screenshot 5 — Successful Task Creation
+<img width="1920" height="845" alt="Day06_Successful_Task_Creation" src="https://github.com/user-attachments/assets/ba1df2f0-4128-4f9d-a45e-60acaece9476" />
+Shows the generated Schedule interview Task under Priya's Application Activity timeline.
+
+### Bonus Learning
+The Flow does not create a Task for Arjun because his Application does not meet the Stage = Interview entry condition.
+
+#### Screenshot 6 — Debug Arjun's Application Test
+<img width="1290" height="974" alt="Day06_Debug_Arjun&#39;s_Application" src="https://github.com/user-attachments/assets/9a40ee06-0464-4dab-a854-34f8a01b0353" />
+Arjun's Application does not meet the Flow's Stage = Interview entry condition, so the Flow does not proceed to Create Records and no reminder Task is created.
+
+---
