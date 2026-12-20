@@ -1,4 +1,4 @@
-# Salesforce 30-Day Challenge — TalentBridge
+<img width="1920" height="776" alt="Day07_Kiran&#39;s_Corrected_Candidate_Record" src="https://github.com/user-attachments/assets/0bc74a43-4e47-4503-b250-525aa628ca3a" /># Salesforce 30-Day Challenge — TalentBridge
 
 Building a recruitment management application using Salesforce Developer Edition as part of the PermiesIntelli Salesforce 30-Day Challenge.
 
@@ -298,5 +298,69 @@ The Flow does not create a Task for Arjun because his Application does not meet 
 #### Screenshot 6 — Debug Arjun's Application Test
 <img width="1290" height="974" alt="Day06_Debug_Arjun&#39;s_Application" src="https://github.com/user-attachments/assets/9a40ee06-0464-4dab-a854-34f8a01b0353" />
 Arjun's Application does not meet the Flow's Stage = Interview entry condition, so the Flow does not proceed to Create Records and no reminder Task is created.
+
+---
+
+## Day 7 — Import Day: Your First Apex
+
+### What I Built
+- Enabled and opened Salesforce Developer Console.
+- Executed my first Apex code using Execute Anonymous.
+- Attempted to insert three Candidate records.
+- Experienced an intentional failure caused by the Day 4 Candidate Validation Rule.
+- Replaced all-or-none DML with `Database.insert(people, false)`.
+- Used `Database.SaveResult` to identify failed records.
+- Created Applications for the two successfully inserted Candidates.
+- Manually added Kiran Kumar with the corrected experience value of 1 year.
+
+### Key Learning
+Learned the difference between all-or-none DML and partial-success DML in Salesforce Apex.
+
+### Technical Concepts
+- Apex Lists
+- DML Insert
+- Database.insert(records, false)
+- Database.SaveResult
+- System.debug()
+- Record IDs and relationship references
+
+### Final Results
+- Rahul Verma: Inserted successfully
+- Anita Das: Inserted successfully
+- Kiran Kumar: Rejected initially because of negative experience
+- Two Applications created for Salesforce Developer
+- Kiran subsequently added manually with corrected experience
+
+### Screenshots
+
+#### Screenshot 1 — Initial Apex Code
+<img width="1905" height="877" alt="Day07_Initial_Apex_Code" src="https://github.com/user-attachments/assets/7baf4125-8d2c-4c12-99d6-b14f5f65b147" />
+Shows the three Candidate records and insert people; before execution.
+
+#### Screenshot 2 — Initial Failure
+<img width="1901" height="805" alt="Day07_Initial_Failure" src="https://github.com/user-attachments/assets/1729edf5-aaf5-474d-bbc2-6e18d1e202e1" />
+Shows the validation error caused by Kiran's negative experience.
+
+#### Screenshot 3 — Corrected Apex Code
+<img width="1901" height="876" alt="Day07_Corrected_Apex_Code" src="https://github.com/user-attachments/assets/e9fb351f-2176-4525-afa9-9029ab0f3532" />
+Shows Database.insert(people, false) and the Application creation logic.
+
+#### Screenshot 4 — Partial Success Execution Log
+<img width="47%" alt="Day07_Partial_Success_Execution_Log1" src="https://github.com/user-attachments/assets/735b42da-348d-41f9-a300-924a497b0ab0" />
+<img width="49%" alt="Day07_Partial_Success_Execution_Log2" src="https://github.com/user-attachments/assets/3ced6f70-df41-4849-8f0b-d2f5f64b0fe5" />
+Shows Kiran's error and 2 applications created.
+
+#### Screenshot 5 — Final Data Verification
+<img width="1920" height="617" alt="Day07_Final_Data_Verification" src="https://github.com/user-attachments/assets/c884d991-eb92-4cca-b22b-a9b5393b1e98" />
+Shows the two new Applications associated with Salesforce Developer and the Applicant Count of 3. 
+
+#### Screenshot 6
+<img width="1920" height="776" alt="Day07_Kiran&#39;s_Corrected_Candidate_Record" src="https://github.com/user-attachments/assets/19c2f092-d739-43aa-807f-e6ee1c469933" />
+Shows Kiran's corrected Candidate record created manually.
+
+### Incident Note
+1. **What failed:** The initial Apex bulk insert failed because Kiran Kumar's negative experience violated the Candidate Validation Rule.
+2. **Why nothing was saved:** The standard insert statement used all-or-none DML, so Salesforce rolled back the entire transaction when one record failed.
+3. **What I changed:** Replaced the standard insert with `Database.insert(people, false)`, captured individual SaveResult errors, and created Applications only for successfully inserted Candidates.
 
 ---
