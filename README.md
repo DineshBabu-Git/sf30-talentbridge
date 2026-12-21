@@ -1,4 +1,4 @@
-<img width="1920" height="776" alt="Day07_Kiran&#39;s_Corrected_Candidate_Record" src="https://github.com/user-attachments/assets/0bc74a43-4e47-4503-b250-525aa628ca3a" /># Salesforce 30-Day Challenge — TalentBridge
+# Salesforce 30-Day Challenge — TalentBridge
 
 Building a recruitment management application using Salesforce Developer Edition as part of the PermiesIntelli Salesforce 30-Day Challenge.
 
@@ -362,5 +362,54 @@ Shows Kiran's corrected Candidate record created manually.
 1. **What failed:** The initial Apex bulk insert failed because Kiran Kumar's negative experience violated the Candidate Validation Rule.
 2. **Why nothing was saved:** The standard insert statement used all-or-none DML, so Salesforce rolled back the entire transaction when one record failed.
 3. **What I changed:** Replaced the standard insert with `Database.insert(people, false)`, captured individual SaveResult errors, and created Applications only for successfully inserted Candidates.
+
+---
+
+## Day 8 — Duplicate Candidates
+
+### What I Built
+- Created a temporary duplicate Candidate record named Priya S using Priya Sharma's email in uppercase.
+- Created a reusable Apex class named `CandidateDuplicates`.
+- Implemented `byEmail()` to group Candidate records by normalized email addresses.
+- Implemented `duplicateEmails()` to identify email addresses associated with multiple Candidate records.
+- Executed the Apex class using Developer Console and Execute Anonymous.
+- Verified that the duplicate email appeared once in the debug output.
+- Deleted the temporary duplicate Candidate record after testing.
+
+### Key Apex Concepts
+- Lists: Store collections of Candidate records.
+- Sets: Store unique email addresses.
+- Maps: Group Candidate records using email addresses as keys.
+- `trim()`: Removes leading and trailing whitespace.
+- `toLowerCase()`: Normalizes email capitalization.
+- `String.isBlank()`: Skips empty or blank email values.
+
+### Screenshots
+
+#### Screenshot 1 — Duplicate Candidate Created
+<img width="1920" height="743" alt="Day08_Duplicate_Candidate_Created" src="https://github.com/user-attachments/assets/fffe2665-7e0a-44f9-8471-017d6037e78d" />
+Shows Priya S and the uppercase email address.
+
+#### Screenshot 2 — CandidateDuplicates Apex Class
+<img width="1920" height="1008" alt="Day08_CandidateDuplicates_Apex_Class" src="https://github.com/user-attachments/assets/05476992-d642-4024-9081-7dc85d9ff714" />
+Shows the saved class containing byEmail() and duplicateEmails().
+
+#### Screenshot 3 — Execute Anonymous Code
+<img width="1920" height="1008" alt="Day08_CandidateDuplicates_Apex_Class" src="https://github.com/user-attachments/assets/7da355d5-9b50-41d4-abe4-e397bbbae0eb" />
+Shows the Candidate SOQL query and method invocation.
+
+#### Screenshot 4 — Duplicate Detection Result
+<img width="1920" height="974" alt="Day08_Duplicate_Detection_Result" src="https://github.com/user-attachments/assets/f1db8ac4-9783-4ed7-8255-019bd5ac6c64" />
+Shows the duplicate email appearing once in the debug log.
+
+#### Screenshot 5 — Cleanup Verification
+<img width="1920" height="744" alt="Day08_Cleanup_Verification" src="https://github.com/user-attachments/assets/76a8fb5b-c9bb-48f0-beaf-1ee324cc2060" />
+Shows that Priya S has been deleted and Priya Sharma remains.
+
+### Biggest Learning
+Learned how Lists, Sets and Maps work together in Apex to group records and identify duplicate email addresses, even when email formatting differs.
+
+### Cleanup
+Deleted the temporary Priya S record after completing the duplicate detection exercise.
 
 ---
