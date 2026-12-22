@@ -466,3 +466,49 @@ Used a bind variable named `minYears` to retrieve Candidates with at least two y
 SOQL helps recruiters and Salesforce administrators retrieve actionable recruitment information without manually opening individual records.
 
 ---
+
+## Day 10 — The Client Sends the Sheet Again
+
+**Topic:** Apex DML — Insert, Update, Upsert, Delete and Undelete
+
+### What I learned
+- Configured Candidate Email as an External ID.
+- Used `Database.upsert()` to update existing candidates and insert new candidates.
+- Used `Database.UpsertResult` to inspect individual operation outcomes.
+- Updated multiple Application records using one SOQL query, a loop and one DML statement.
+- Used `delete` and `undelete` to understand Salesforce record recovery.
+- Used `ALL ROWS` to query deleted records.
+
+### Practical work
+- Updated Rahul Verma's experience from 2 to 2.5 years.
+- Created Meena Iyer through upsert.
+- Moved matching QA Engineer Applications from Applied to Screening.
+- Deleted and restored Meena Iyer.
+
+### Screenshots
+
+#### Screenshot 1 — External ID Setting
+<img width="1920" height="1064" alt="Day10_External_ID_Setting" src="https://github.com/user-attachments/assets/469760fc-fbe9-485f-84a1-8d68a09394f2" />
+Candidate Email field showing External ID enabled.
+
+#### Screenshot 2 — Upsert Candidate Result
+<img width="1920" height="945" alt="Day10_Upsert_Candidate_Result" src="https://github.com/user-attachments/assets/23102301-7855-476d-bedc-bdb618a1fa75" />
+Developer Console Debug output showing Rahul updated and Meena created.
+
+#### Screenshot 3 — Update Application Status
+<img width="1920" height="942" alt="Day10_Update_Application_Status" src="https://github.com/user-attachments/assets/d3698b68-6d46-4dbb-9e4f-26a3d180f0da" />
+Debug output showing the number of QA Engineer Applications moved to Screening.
+
+#### Screenshot 4 — Candidate Delete and Undelete
+<img width="49%" alt="Day10_Delete_Candidate" src="https://github.com/user-attachments/assets/0f35702f-ea36-4b49-8eb8-2221ffab8d02" />
+<img width="47%" alt="Day10_Candidate_Undelete" src="https://github.com/user-attachments/assets/62d66114-1350-44f5-84fd-533c3254dc8d" />
+Execution logs showing Meena deleted and then restored.
+
+#### Screenshot 5 — Bonus Duplicate External ID Error
+<img width="1920" height="939" alt="Day10_Delete_Candidate" src="https://github.com/user-attachments/assets/2c0acb10-c74f-4f46-8264-8c171d7db1ab" />
+Debug output showing the duplicate external ID error, if you complete the bonus.
+
+### Key takeaway
+Upsert is useful when importing recurring client spreadsheets because it can update existing records and insert new records using an External ID.
+
+---
