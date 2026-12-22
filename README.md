@@ -413,3 +413,56 @@ Learned how Lists, Sets and Maps work together in Apex to group records and iden
 Deleted the temporary Priya S record after completing the duplicate detection exercise.
 
 ---
+
+## Day 9 — Questions the Client Asks
+
+### What I Practised
+- Used Salesforce Developer Console Query Editor to execute SOQL queries.
+- Retrieved open Job Openings with zero applicants.
+- Queried Applications in the Interview stage.
+- Traversed relationships from Application to Candidate, Job Opening and Client Account.
+- Used a parent-to-child relationship subquery to retrieve Applications for each Job Opening.
+- Used AggregateResult, COUNT() and GROUP BY to count Applications by Stage.
+- Practised SOQL bind variables using a Decimal Apex variable.
+
+### Key SOQL Concepts
+- WHERE filters
+- Child-to-parent relationship queries using `__r`
+- Parent-to-child relationship subqueries
+- Aggregate queries
+- COUNT()
+- GROUP BY
+- SOQL bind variables using `:`
+
+### Screenshots
+
+#### Screenshot 1 — Open Jobs with Zero Applicants
+<img width="1920" height="801" alt="Day09_Open_Jobs_with_Zero_Applicants" src="https://github.com/user-attachments/assets/28085ab0-b0bf-4e73-aec0-4ae639f9b6ce" />
+Shows the first SOQL query and its results.
+
+#### Screenshot 2 — Interview Applications
+<img width="1920" height="803" alt="Day09_Interview_Applications" src="https://github.com/user-attachments/assets/988e238f-8118-47ef-afcc-a1e5dd45b393" />
+Shows the child-to-parent relationship query and returned Candidate, Job Opening and Client fields.
+
+#### Screenshot 3 — Parent-to-Child Query
+<img width="1920" height="801" alt="Day09_Parent-to-Child_Query" src="https://github.com/user-attachments/assets/df8b8f0a-0f57-4eaf-ae31-0919cce91389" />
+Shows the Job Opening query with the Applications subquery.
+
+#### Screenshot 4 — Application Counts by Stage
+<img width="1920" height="781" alt="Day09_Application_Counts_by_Stage" src="https://github.com/user-attachments/assets/dfe90515-242f-475f-b919-4494daca0e9a" />
+Shows the Apex aggregate query and debug output.
+
+#### Screenshot 5 — Bonus — Bind Variable
+<img width="1918" height="783" alt="Day09_Bonus_Bind_Variable" src="https://github.com/user-attachments/assets/714e563a-7faf-437b-9d31-8baeaf4ce916" />
+Shows the minYears variable, SOQL query and execution result.
+
+### Biggest Learning
+Understood the difference between child-to-parent and parent-to-child SOQL queries and how aggregate queries can answer business reporting questions efficiently.
+
+### Bonus Challenge
+Used a bind variable named `minYears` to retrieve Candidates with at least two years of experience.
+
+### Business Value
+SOQL helps recruiters and Salesforce administrators retrieve actionable recruitment information without manually opening individual records.
+
+---
