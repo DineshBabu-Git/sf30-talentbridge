@@ -512,3 +512,53 @@ Debug output showing the duplicate external ID error, if you complete the bonus.
 Upsert is useful when importing recurring client spreadsheets because it can update existing records and insert new records using an External ID.
 
 ---
+
+## Day 11 — Hitting the Limits
+
+**Topic:** Salesforce Governor Limits and Apex Bulkification
+
+### What I learned
+- Understood Salesforce Governor Limits and the synchronous SOQL query limit.
+- Created a bulk test dataset containing 150 Candidates and 150 Applications.
+- Experienced a SOQL query limit exception by executing a query inside a loop.
+- Fixed the problem using relationship queries.
+- Practised using `Set<Id>` and `Map<Id, Candidate__c>` for bulk-safe processing.
+
+### Practical work
+- Created a Bulk Test Job for Orbit Fintech.
+- Inserted 150 Candidate records.
+- Inserted 150 Application records.
+- Reproduced the `Too many SOQL queries: 101` error.
+- Rewrote the report to retrieve Candidate experience through a relationship query.
+- Completed the bonus Set and Map implementation.
+
+### Screenshots
+
+#### Screenshot 1 — Bulk Test Job record
+<img width="1920" height="1030" alt="Day11_Load_Bulk_Test_Job_Records" src="https://github.com/user-attachments/assets/7d3ddc74-ad6a-44ce-bce4-37920ffd9c6d" />
+Shows Bulk Test Job record - Job Opening created
+
+#### Screenshot 2 — Bulk Test Candidates list
+<img width="1920" height="1041" alt="Day11_150_Test_Candidates_List" src="https://github.com/user-attachments/assets/05cb91bb-3b0d-41f7-b5df-d4063847f4f4" />
+Shows 150 Test Candidates loaded
+
+#### Screenshot 3 — Bulk Test Applications list
+<img width="1920" height="1040" alt="Day11_Test_Applications_List" src="https://github.com/user-attachments/assets/5f98c8b0-a32d-4daa-b60f-1b117eeac8ff" />
+Shows 150 Test Applications loaded
+
+#### Screenshot 4 — Bad code execution log
+<img width="1920" height="823" alt="Day11_Bad_Code_Execution_Log" src="https://github.com/user-attachments/assets/1d71eb2c-53f9-4417-b4cd-31069c3e4b83" />
+Shows Bad code execution log - Governor limit exception
+
+#### Screenshot 5 — Fixed code execution log
+<img width="1920" height="817" alt="Day11_Fixed_Code_Execution_Log" src="https://github.com/user-attachments/assets/3c5b7bf8-5cb3-4ba9-a12a-d393e6f6fef2" />
+Shows Fixed code execution log - Relationship query succeeds
+
+#### Screenshot 6 — Bonus code execution log
+<img width="1920" height="998" alt="Day11_Bonus-Use_Set_and_Map_Code_Log" src="https://github.com/user-attachments/assets/43060959-f8ee-4b02-9c25-43df5bf0a6e6" />
+Shows Bonus code execution log - Set and Map solution works
+
+### Key takeaway
+Never put SOQL queries or DML statements inside loops. Bulkify Apex code to process many records efficiently and stay within Salesforce Governor Limits.
+
+---
