@@ -562,3 +562,53 @@ Shows Bonus code execution log - Set and Map solution works
 Never put SOQL queries or DML statements inside loops. Bulkify Apex code to process many records efficiently and stay within Salesforce Governor Limits.
 
 ---
+
+## Day 12 — Your First Trigger
+
+**Topic:** Apex Triggers and Trigger Handler Pattern
+
+### What I learned
+- Created my first Apex Trigger on Application__c.
+- Created a separate ApplicationTriggerHandler class.
+- Used `before insert` to prevent duplicate Applications.
+- Used Sets to identify duplicate Candidate and Job Opening combinations.
+- Used `after update` to automatically close a Job Opening when an Application moves to Hired.
+- Used `Trigger.oldMap` to detect changes in Application Stage.
+- Applied bulk-safe Apex practices by keeping SOQL queries and DML operations outside loops.
+
+### Practical work
+- Built `ApplicationTriggerHandler`.
+- Built `ApplicationTrigger`.
+- Blocked duplicate Applications for the same Candidate and Job Opening.
+- Automatically closed Salesforce Developer when Priya's Application moved to Hired.
+
+### Screenshots
+
+#### Screenshot 1 — Handler Class
+<img width="1920" height="1023" alt="Day12_Handler_Class" src="https://github.com/user-attachments/assets/a5c84b10-5195-4d32-890e-45f5d00420d4" />
+Shows ApplicationTriggerHandler with both methods
+
+#### Screenshot 2 — Apex Trigger
+<img width="1920" height="821" alt="Day12_Apex_Trigger" src="https://github.com/user-attachments/assets/4add8cda-44c8-4542-a6fd-c62269a1296b" />
+Shows ApplicationTrigger with before insert and after update.
+
+#### Screenshot 3 — Duplicate Prevention
+<img width="1920" height="836" alt="Day12_Duplicate_Prevention" src="https://github.com/user-attachments/assets/c41c8f39-566e-4d80-83d1-e8de87a4f67d" />
+Shows the custom duplicate Application error.
+
+#### Screenshot 4 — Automatic Closure
+<img width="1899" height="826" alt="Day12_Automatic_Closure" src="https://github.com/user-attachments/assets/014a5353-6398-4d5d-9480-fae122f57645" />
+Shows Salesforce Developer with Status = Closed.
+
+### Bonus Challenge Q&A
+
+**Question 1:** Why does the trigger contain no business logic itself and only call the handler?
+**Answer:** Separating trigger event handling from business logic makes the code easier to maintain, reuse, test, and extend.
+
+**Question 2:** Why does closeFilledJobs() compare the new Stage with oldMap?
+**Answer:** It ensures the Job Opening is closed only when an Application transitions into Hired, rather than every time an already-Hired Application is updated.
+
+### Key takeaway
+A well-designed Apex Trigger delegates business logic to a handler class, keeps processing bulk-safe, and automates business rules consistently.
+
+---
