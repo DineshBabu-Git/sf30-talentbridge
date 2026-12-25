@@ -644,8 +644,8 @@ Shows ApplicationTriggerTest with all three test methods.
 All three test methods passing after restoring the original code.
 
 #### Screenshot 3 — Code Coverage
-<img width="1920" height="1016" alt="Day13_AT_Code_Coverage" src="https://github.com/user-attachments/assets/7f366051-3429-4f1b-8228-122aad8a235a" />
-<img width="1920" height="1031" alt="Day13_ATH_Code_Coverage" src="https://github.com/user-attachments/assets/9ad1c7e5-c540-4c68-94ad-36b380c42fa4" />
+<img width="49%" src="https://github.com/user-attachments/assets/7f366051-3429-4f1b-8228-122aad8a235a" />
+<img width="49%" src="https://github.com/user-attachments/assets/9ad1c7e5-c540-4c68-94ad-36b380c42fa4" />
 Shows the Coverage information for ApplicationTrigger and ApplicationTriggerHandler.
 
 #### Screenshot 4 — Intentional Failure Test (Bonus)
