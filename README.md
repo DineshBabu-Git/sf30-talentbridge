@@ -602,13 +602,59 @@ Shows Salesforce Developer with Status = Closed.
 
 ### Bonus Challenge Q&A
 
-**Question 1:** Why does the trigger contain no business logic itself and only call the handler?
+**Question 1:** Why does the trigger contain no business logic itself and only call the handler?  
 **Answer:** Separating trigger event handling from business logic makes the code easier to maintain, reuse, test, and extend.
 
-**Question 2:** Why does closeFilledJobs() compare the new Stage with oldMap?
+**Question 2:** Why does closeFilledJobs() compare the new Stage with oldMap?  
 **Answer:** It ensures the Job Opening is closed only when an Application transitions into Hired, rather than every time an already-Hired Application is updated.
 
 ### Key takeaway
 A well-designed Apex Trigger delegates business logic to a handler class, keeps processing bulk-safe, and automates business rules consistently.
 
 ---
+
+## Day 13 — Prove It Works: Test Classes
+
+**Topic:** Apex Unit Testing, Test Data, Assertions and Bulk Testing
+
+### What I learned
+- Created an Apex test class using `@IsTest`.
+- Used `@TestSetup` to create reusable test data.
+- Used assertions to verify trigger behavior.
+- Tested duplicate Application prevention.
+- Tested automatic Job Opening closure when an Application moves to Hired.
+- Tested bulk processing with 200 Applications.
+- Inspected Apex code coverage.
+
+### Practical work
+Created `ApplicationTriggerTest` with three test methods:
+
+1. `blocksASecondApplicationForTheSameJob`
+2. `hiringClosesTheJob`
+3. `handles200ApplicationsAtOnce`
+
+### Screenshots
+
+#### Screenshot 1 — Test Class
+<img width="1920" height="1079" alt="Day13_ApplicationTriggerTest_Class" src="https://github.com/user-attachments/assets/d580fdd7-29c8-4d51-aeee-55310ff024d7" />
+Shows ApplicationTriggerTest with all three test methods.
+
+#### Screenshot 2 — Test Results
+<img width="1920" height="209" alt="Day13_Successful_Test_Results" src="https://github.com/user-attachments/assets/d212df1e-959b-4d34-a2ba-30e194696359" />
+All three test methods passing after restoring the original code.
+
+#### Screenshot 3 — Code Coverage
+<img width="1920" height="1016" alt="Day13_AT_Code_Coverage" src="https://github.com/user-attachments/assets/7f366051-3429-4f1b-8228-122aad8a235a" />
+<img width="1920" height="1031" alt="Day13_ATH_Code_Coverage" src="https://github.com/user-attachments/assets/9ad1c7e5-c540-4c68-94ad-36b380c42fa4" />
+Shows the Coverage information for ApplicationTrigger and ApplicationTriggerHandler.
+
+#### Screenshot 4 — Intentional Failure Test (Bonus)
+<img width="1920" height="1035" alt="Day13_Bonus_Intentional_Failure_Test" src="https://github.com/user-attachments/assets/c35e3b02-7ab4-4a6c-a94f-7118b95e762b" />
+Shows the hiring test failing after changing Hired to Offered.
+
+### Key takeaway
+Apex test classes prove that business logic works as expected. Good tests cover individual business rules, verify outcomes with assertions, and test bulk operations.
+
+---
+
+
