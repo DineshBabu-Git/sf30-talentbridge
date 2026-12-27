@@ -657,4 +657,54 @@ Apex test classes prove that business logic works as expected. Good tests cover 
 
 ---
 
+## Day 14 — Break-Fix Lab: The Bulk Hire
+
+**Topic:** Apex Bulkification, Governor Limits and Regression Testing
+
+### What I learned
+- Investigated a Governor Limit failure caused by SOQL and DML inside a loop.
+- Reproduced the failure using 150 Load Test Applications.
+- Identified the two problems in the inefficient trigger handler.
+- Restored bulk-safe Set and List processing.
+- Created a regression test named `hiring150AtOnceClosesTheJob`.
+- Verified that 150 Applications can move to Hired in a single update.
+- Ran all four Apex test methods successfully.
+
+### Screenshots
+
+#### Screenshot 1 — Faulty Code
+<img width="1920" height="814" alt="Day14_Intentionally_Faulty_Code" src="https://github.com/user-attachments/assets/fbba4b9f-05e0-4bf0-a5fa-02fc8f9a9698" />
+Shows the teammate's inefficient closeFilledJobs() method.
+
+#### Screenshot 2 — Governor Limit Error
+<img width="1920" height="814" alt="Day14_Intentionally_Faulty_Code" src="https://github.com/user-attachments/assets/74d3ef89-b68b-4738-9049-77bb3472de51" />
+Shows the failed bulk update and error.
+
+#### Screenshot 3 — Fixed Handler
+<img width="1914" height="1005" alt="Day14_Fixed_Handler_Method" src="https://github.com/user-attachments/assets/0b14cc89-d7b0-4202-aab1-742d842e461a" />
+Shows the restored bulk-safe closeFilledJobs() method.
+
+#### Screenshot 4 — Four Passing Tests
+<img width="1920" height="1034" alt="Day14_Four_Methods_Passing_Tests" src="https://github.com/user-attachments/assets/1b0c2d12-c41a-462b-9bc4-bb379b12d2f7" />
+Shows all four methods passing.
+
+#### Screenshot 5 — Successful Bulk Update
+<img width="1533" height="904" alt="Day14_Successful_Bulk_Update" src="https://github.com/user-attachments/assets/c0b7282b-4ca3-4be9-a805-aed6082bc026" />
+Shows the successful update of 150 Applications.
+
+### Bonus Challenge — Write the Incident Note
+
+**TalentBridge Production Incident — Bulk Hiring**
+
+**What failed:** Updating 150 Applications to Hired caused a Salesforce Governor Limit exception.
+
+**Root cause:** SOQL queries and DML updates were executed inside a loop, consuming excessive transaction resources.
+
+**Prevention:** Replaced the inefficient logic with bulk-safe Set/List processing and added `hiring150AtOnceClosesTheJob` as a regression test.
+
+### Key takeaway
+Apex code that works for one record may fail in bulk operations. Always design triggers for bulk processing and add regression tests for real-world scenarios.
+
+---
+
 
