@@ -677,7 +677,7 @@ Apex test classes prove that business logic works as expected. Good tests cover 
 Shows the teammate's inefficient closeFilledJobs() method.
 
 #### Screenshot 2 — Governor Limit Error
-<img width="1920" height="814" alt="Day14_Intentionally_Faulty_Code" src="https://github.com/user-attachments/assets/74d3ef89-b68b-4738-9049-77bb3472de51" />
+<img width="1920" height="669" alt="Day14_Governor_Limit_Error" src="https://github.com/user-attachments/assets/d3541a9e-ff97-47d2-a10f-6918604eb15d" />
 Shows the failed bulk update and error.
 
 #### Screenshot 3 — Fixed Handler
