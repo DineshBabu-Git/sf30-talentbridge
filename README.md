@@ -707,4 +707,54 @@ Apex code that works for one record may fail in bulk operations. Always design t
 
 ---
 
+## Day 15 — Each Client Sees Only Its Own Jobs
+
+**Topic:** Salesforce Record-Level Security, Org-Wide Defaults and Apex Managed Sharing
+
+### What I implemented
+- Changed Job Opening's Organization-Wide Default to Private.
+- Verified Application is Controlled by Parent.
+- Created the custom Apex Sharing Reason `Hiring_Manager`.
+- Added `Hiring_Manager__c` as a Lookup(User) field on Account.
+- Assigned the Nimbus Software Hiring Manager.
+- Created the `JobSharing` Apex class using `with sharing`.
+- Shared Nimbus Job Openings with its Hiring Manager using `Job_Opening__Share`.
+- Verified the record-sharing configuration.
+
+### Screenshots
+
+#### Screenshot 1 — OWD Settings
+<img width="1920" height="878" alt="Day15_OWD_Settings" src="https://github.com/user-attachments/assets/31fa40e6-b6fd-4017-aef5-81f3dad0c2fe" />  
+Shows Job Opening Default Internal Access = Private
+
+#### Screenshot 2 — Apex Sharing Reason
+<img width="1920" height="618" alt="Day15_Apex_Sharing_Reason" src="https://github.com/user-attachments/assets/3065e878-453a-44f9-af3b-e9a4b9103c64" />  
+Shows Apex Sharing Reason on Hiring Manager / Hiring_Manager
+
+#### Screenshot 3 — Account Configuration
+<img width="49%" alt="Day15_Account_Configuration1" src="https://github.com/user-attachments/assets/7e9192fa-4c1a-405a-aefc-30bedcd39207" />
+<img width="49%" alt="Day15_Account_Configuration2" src="https://github.com/user-attachments/assets/0bc2fe22-6c40-4542-b431-730cc234146d" />  
+Shows Nimbus Hiring Manager populated and Orbit blank
+
+#### Screenshot 4 — Apex Class
+<img width="1920" height="956" alt="Day15_Job_Sharing_Apex_Class" src="https://github.com/user-attachments/assets/5dc6af3e-1c21-431e-8ad4-c72b27f4b748" /> 
+Shows JobSharing code showing with sharing
+
+#### Screenshot 5 — Sharing Verification
+<img width="49%" alt="Day15_Job_Sharing_Verification1" src="https://github.com/user-attachments/assets/2c15158f-de91-4b80-b4b3-2009d6a927f3" />
+<img width="49%" alt="Day15_Job_Sharing_Verification2" src="https://github.com/user-attachments/assets/fb776a9b-5ff1-4349-9a0e-fcde27c29ec4" />  
+Shows Job_Opening__Share records and the Hiring Manager's access verification
+
+### Key concepts
+- Org-Wide Defaults establish the baseline record-access level.
+- Apex Managed Sharing grants record access programmatically.
+- Custom Sharing Reasons identify why a record was shared.
+- `with sharing` respects record-level sharing rules.
+- `without sharing` bypasses record-level sharing enforcement.
+
+### Key takeaway
+Salesforce security is layered. Start with restrictive default access, then grant only the additional record access required by the business.
+
+---
+
 
