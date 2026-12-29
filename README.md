@@ -757,4 +757,65 @@ Salesforce security is layered. Start with restrictive default access, then gran
 
 ---
 
+## Day 16 — When Things Go Wrong
+
+**Topic:** Apex Exception Handling, Custom Exceptions and Error Logging
+
+### What I implemented
+- Created the custom `Error_Log__c` object.
+- Configured Source, Severity and Message fields.
+- Created the `ApplicationException` custom exception class.
+- Created the `Logger` class to save technical errors.
+- Created the `StageService` class to manage Application stages.
+- Tested invalid stage handling using `Interviewing`.
+- Simulated a failed DML update using a deleted Load Test Application.
+- Verified that the technical exception was saved in Error Logs.
+
+### Screenshots
+
+#### Screenshot 1 — Error Log Object
+<img width="1920" height="782" alt="Day16_Error_Log_Object" src="https://github.com/user-attachments/assets/06306e2c-0917-41d1-8d5c-edee0c2e97a5" />
+Shows the Error Log object and its fields.
+
+#### Screenshot 2 — Apex Classes
+<img width="32%" alt="Day16_ApplicationException_Apex_Class" src="https://github.com/user-attachments/assets/63c5f95e-506a-45c3-9865-b3b6f4063244" />
+<img width="34%" height="894" alt="Day16_Logger_Apex_Class" src="https://github.com/user-attachments/assets/a7e26aca-add3-4d97-8a68-85f7e267cef9" />
+<img width="30%" alt="Day16_StageService_Apex_Class" src="https://github.com/user-attachments/assets/6090d8be-1296-4286-a93e-9510ac301818" />
+Shows ApplicationException, Logger, and StageService in Developer Console.
+
+#### Screenshot 3 — Invalid Stage
+<img width="1920" height="852" alt="Day16_Invalid_Stage" src="https://github.com/user-attachments/assets/3f15690b-20d1-4256-a6b2-3c143b1fd6cf" />
+Shows the Unknown stage: Interviewing debug message.
+
+#### Screenshot 4 — Failed Save Tests
+<img width="30%" alt="Day16_Failed_Save_Test1" src="https://github.com/user-attachments/assets/0f68085c-3773-46ba-b278-e023d0dcde3c" />
+<img width="32%" alt="Day16_Failed_Save_Test2" src="https://github.com/user-attachments/assets/952ea3ab-5596-4221-9c29-3c16044b77fc" />
+<img width="37%" alt="Day16_Failed_Save_Test3" src="https://github.com/user-attachments/assets/aa9b86e7-9851-41b3-af2f-1889d56f501c" />
+Shows the stored exception message and stack trace.
+
+#### Screenshot 5 — Error Log Record
+<img width="1920" height="870" alt="Day16_Error_Log_Record" src="https://github.com/user-attachments/assets/c57b1314-f703-4e68-b69e-cdb7125ea0c1" />
+Shows the Source, Severity and Message fields.
+
+### Key concepts
+- Custom exceptions provide meaningful business-rule error messages.
+- Try-catch blocks handle expected runtime failures.
+- DML exceptions identify database operation failures.
+- Error logging stores technical information for developers.
+- `with sharing` and `without sharing` control record-level sharing behavior.
+
+### Bonus Challenge Q&A
+
+**Question 1:** Why is Logger declared without sharing?  
+**Answer:** Because the logging operation should not depend on whether the current user has record-level access to Error Log records. This helps ensure internal diagnostic records can be created consistently.  
+
+**Question 2:** Why does the log survive here?  
+**Answer:** Because the DmlException is caught and not rethrown. The transaction can continue, and the subsequent Error Log insert can commit.  
+If an uncaught exception later causes the transaction to roll back, the Error Log insert will also be rolled back. without sharing does not protect it from transaction rollback.
+
+### Key takeaway
+Good error handling means giving users understandable messages while preserving technical details for developers. Never swallow errors silently.
+
+---
+
 
