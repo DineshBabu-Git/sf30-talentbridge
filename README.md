@@ -818,4 +818,65 @@ Good error handling means giving users understandable messages while preserving 
 
 ---
 
+## Day 17 — Settings the Client Can Change
+
+**Topic:** Custom Metadata Types and Configurable Business Rules
+
+### What I implemented
+- Created the `Recruiting_Setting__mdt` Custom Metadata Type.
+- Added `Max_Active_Applications__c` and `Stale_After_Days__c`.
+- Created the Default configuration record.
+- Built the `RecruitingSettings` Apex class with caching and fallback defaults.
+- Added `limitActiveApplications()` to `ApplicationTriggerHandler`.
+- Integrated the validation into the Application before-insert trigger.
+- Tested the active Application limit using the Admin Consultant Job Opening.
+
+### Business scenario
+With the configured limit set to 1, Arjun's second active Application was blocked.
+After changing the Custom Metadata setting to 2, the same Application was allowed without changing Apex code.
+
+### Key concepts
+- Custom Metadata Types
+- Configuration-driven Apex
+- Safe fallback defaults
+- Aggregate SOQL queries
+- Bulk trigger processing
+- `addError()` for business-rule validation
+
+### Screenshots
+
+#### Screenshot 1 — Custom Metadata Type
+<img width="1920" height="979" alt="Day17_Custom_Metadata_Type" src="https://github.com/user-attachments/assets/24e2513a-8edf-4c57-a400-50d575159abd" />
+Shows Recruiting Setting with its two fields
+
+#### Screenshot 2 — Default Record
+<img width="1920" height="697" alt="Day17_Default_Record" src="https://github.com/user-attachments/assets/db618e78-4edb-430a-84e8-e1f4e0e1f65f" />
+Shows Max Active Applications = 1 and Stale After Days = 14
+
+#### Screenshot 3 — Apex Classes
+<img width="49%" alt="Day17_Apex_Classes1" src="https://github.com/user-attachments/assets/4591eac9-bf9d-46c4-9646-6d5e1c5a77bb" />
+<img width="44%" alt="Day17_Apex_Classes2" src="https://github.com/user-attachments/assets/6719bede-5cbf-4f84-9f5f-8487763b699f" />
+
+Shows RecruitingSettings and its fallback logic
+
+#### Screenshot 4 — Trigger Handler
+<img width="1920" height="818" alt="Day17_Trigger Handler" src="https://github.com/user-attachments/assets/6247a90d-ae77-40b4-9009-f6cb0fe4e386" />
+Shows limitActiveApplications() and its Trigger integration
+
+#### Screenshot 5 — Business Test
+<img width="48%" alt="Day17_Business_Test1" src="https://github.com/user-attachments/assets/7580561d-21ff-485e-bf2c-7c56efa3af9f" />
+<img width="49%" alt="Day17_Business_Test2" src="https://github.com/user-attachments/assets/105aeb9e-a555-48f1-ae35-d4ff30fe77b0" />  
+Shows Arjun blocked at limit 1, then Allowed at limit 2
+
+### Bonus Challenge Q&A
+
+**Question :** Why is the Default record a better place for this number than a Custom Setting or a constant in the class?  
+**Answer:** Custom Metadata separates business configuration from Apex logic. Its records can be deployed between environments along with the application metadata, so production configuration can be managed consistently without editing the Apex class.
+
+### Key takeaway
+Custom Metadata allows business rules to evolve without requiring developers to modify and redeploy Apex code for every configuration change.
+
+---
+
+
 
