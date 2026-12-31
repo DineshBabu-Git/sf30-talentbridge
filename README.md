@@ -835,14 +835,6 @@ Good error handling means giving users understandable messages while preserving 
 With the configured limit set to 1, Arjun's second active Application was blocked.
 After changing the Custom Metadata setting to 2, the same Application was allowed without changing Apex code.
 
-### Key concepts
-- Custom Metadata Types
-- Configuration-driven Apex
-- Safe fallback defaults
-- Aggregate SOQL queries
-- Bulk trigger processing
-- `addError()` for business-rule validation
-
 ### Screenshots
 
 #### Screenshot 1 — Custom Metadata Type
@@ -868,6 +860,14 @@ Shows limitActiveApplications() and its Trigger integration
 <img width="49%" alt="Day17_Business_Test2" src="https://github.com/user-attachments/assets/105aeb9e-a555-48f1-ae35-d4ff30fe77b0" />  
 Shows Arjun blocked at limit 1, then Allowed at limit 2
 
+### Key concepts
+- Custom Metadata Types
+- Configuration-driven Apex
+- Safe fallback defaults
+- Aggregate SOQL queries
+- Bulk trigger processing
+- `addError()` for business-rule validation
+
 ### Bonus Challenge Q&A
 
 **Question :** Why is the Default record a better place for this number than a Custom Setting or a constant in the class?  
@@ -875,6 +875,109 @@ Shows Arjun blocked at limit 1, then Allowed at limit 2
 
 ### Key takeaway
 Custom Metadata allows business rules to evolve without requiring developers to modify and redeploy Apex code for every configuration change.
+
+---
+
+## Day 18 — Work in the Background
+
+**Topic:** Queueable Apex and Asynchronous Processing
+
+### What I implemented
+- Created the `Profile_Score__c` field on Candidate.
+- Built the `CandidateScoringJob` class implementing Queueable.
+- Implemented a profile completeness scoring algorithm.
+- Manually executed the Queueable job using `System.enqueueJob()`.
+- Monitored the job through Setup → Apex Jobs.
+- Created or integrated the Candidate after-insert trigger.
+- Automated profile scoring whenever a new Candidate is created.
+- Created and executed `CandidateScoringJobTest`.
+
+### Profile scoring rules
+
+| Criterion | Points |
+|---|---:|
+| Email available | 25 |
+| Phone available | 25 |
+| Experience greater than zero | 25 |
+| At least one Application | 25 |
+| **Maximum** | **100** |
+
+### Screenshots
+
+#### Screenshot 1 — Profile Score Field
+<img width="1920" height="988" alt="Day18_Profile_Score_Field" src="https://github.com/user-attachments/assets/eefd25ee-3d5b-429e-bb98-4417469fedff" />
+Candidate → Profile Score field configuration showing Number(3,0).
+
+#### Screenshot 2 — Queueable Apex Class
+<img width="1920" height="992" alt="Day18_Queueable_Apex_Class" src="https://github.com/user-attachments/assets/65b2cee8-a580-477f-bb6f-d928a4883ab0" />
+CandidateScoringJob code showing implements Queueable.
+
+#### Screenshot 3 — Manual Execution	
+<img width="1920" height="933" alt="Day18_Manual_Execution" src="https://github.com/user-attachments/assets/47253770-d167-468e-9ebf-e32fc20b2784" />
+Execute Anonymous code showing System.enqueueJob() and returned job ID.
+
+#### Screenshot 4 — Apex Jobs Status	
+<img width="1920" height="712" alt="Day18_Apex_Jobs_Status" src="https://github.com/user-attachments/assets/1d43f9b5-097a-45bc-94da-2320ad707318" />
+Shows the CandidateScoringJob with Completed status.
+
+#### Screenshot 5 — Automatic Scoring	Test
+<img width="1920" height="835" alt="Day18_Automatic_Scoring_Test" src="https://github.com/user-attachments/assets/c93914d3-e62e-454b-935b-fd6050624302" />
+Shows Day18 Queue Test Candidate showing Profile Score = 75.
+
+### Key concepts
+- Queueable Apex
+- Asynchronous processing
+- `System.enqueueJob()`
+- `QueueableContext`
+- Trigger integration
+- `Test.startTest()` and `Test.stopTest()`
+
+### Bonus Challenge Q&A
+
+**Question 1:** Why does the trigger run only after insert, not after update?   
+**Answer:** The Candidate trigger runs only after insert because the business requirement is to calculate the Profile Score when a new Candidate is created.
+The after insert event ensures that the Candidate record has been saved and Salesforce has assigned its record ID before the Queueable job is submitted.
+We don't need to enqueue another scoring job every time the Candidate record is updated.
+
+**Question 2:** What would happen if the job's own update people fired the trigger again?  
+**Answer:** If the trigger also ran after update and enqueued the same Queueable job, the following cycle could occur:
+1. Candidate is inserted.
+2. Trigger queues CandidateScoringJob.
+3. Queueable calculates the score and updates Candidate.
+4. An after update trigger runs.
+5. It queues another scoring job.
+6. That job updates Candidate again.  
+
+The process repeats, potentially creating an unnecessary chain of jobs.  
+This can waste Salesforce asynchronous processing limits and cause repeated processing.  
+**Solution**: Run the scoring trigger only after insert, as the Queueable job's update to Profile_Score__c does not fire an after-insert trigger.
+
+**Question 3:** Write a test that proves the score: enqueue between Test.startTest() and Test.stopTest().  
+**Answer:** The following test verifies that a newly inserted Candidate receives the expected Profile Score after the Queueable job executes.  
+**Test Class: `CandidateScoringJobTest`**  
+<img width="1920" height="936" alt="Day18_CandidateScoringJobTest" src="https://github.com/user-attachments/assets/3addf573-0264-41f8-b4ac-65d7874cda1c" />  
+
+### Test Result
+
+| Profile completeness criterion | Points |
+|---|---:|
+| Email provided | 25 |
+| Phone provided | 25 |
+| Experience greater than zero | 25 |
+| At least one Application | 0 |
+| **Expected Profile Score** | **75** |
+
+**Why does the test pass?**
+
+- `Test.startTest()` establishes the test execution context.
+- Inserting the Candidate fires the after-insert trigger.
+- The trigger enqueues the Queueable scoring job.
+- `Test.stopTest()` executes the queued asynchronous job before the test continues.
+- The test queries the updated Candidate record.
+- `System.assertEquals()` verifies that the calculated score is 75.
+
+### Key takeaway
+Queueable Apex allows time-consuming business processes to run in the background, improving the user experience while keeping business logic organized and scalable.
 
 ---
 
