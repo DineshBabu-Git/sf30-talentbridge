@@ -981,5 +981,71 @@ Queueable Apex allows time-consuming business processes to run in the background
 
 ---
 
+## Day 19 — The Night Shift
 
+**Topic:** Batch Apex and Scheduled Apex
+
+### What I implemented
+- Created the `Is_Stale__c` Checkbox field on Application.
+- Created the `StaleApplicationBatch` Apex class.
+- Implemented `Database.Batchable<Application__c>`.
+- Implemented `Schedulable` to automate batch execution.
+- Used the Day 17 Custom Metadata setting `Stale_After_Days__c`.
+- Queried active Applications based on their LastModifiedDate.
+- Excluded Hired and Rejected Applications.
+- Updated eligible Applications with `Is_Stale__c = true`.
+- Executed the batch manually and verified the results.
+- Scheduled the batch to run every night at 2 AM.
+
+### Stale Application criteria
+An Application is eligible when:
+- Its Stage is neither Hired nor Rejected.
+- Its Is Stale checkbox is false.
+- Its LastModifiedDate is older than the configured stale period.
+
+### Screenshots
+
+#### Screenshot 1 — Is Stale Field  
+<img width="1920" height="941" alt="Day19_Is_Stale_Field" src="https://github.com/user-attachments/assets/118f470f-e869-45e9-9abb-ccf1de2e9b07" />
+Shows Application → Fields & Relationships → Is Stale Checkbox.
+
+#### Screenshot 2 — Batch Apex Class  
+<img width="1920" height="988" alt="Day19_Batch_Apex_Class" src="https://github.com/user-attachments/assets/d8f66cbc-19df-4c47-ae3b-f486767ff8d7" />
+Shows StaleApplicationBatch showing start, execute, finish and scheduled execute methods.
+
+#### Screenshot 3 — Batch Execution  
+<img width="1920" height="988" alt="Day19_Batch_Execution" src="https://github.com/user-attachments/assets/8b32300b-292d-4382-a42b-dfa4127420a5" />
+Shows Developer Console Execute Anonymous code and batch job ID.
+
+#### Screenshot 4 — Apex Jobs Status 
+<img width="1920" height="788" alt="Day19_Apex_Jobs_Completed_Scheduled" src="https://github.com/user-attachments/assets/74ac9cd8-afd8-408d-b7b5-21f7089f0a7b" />
+Shows StaleApplicationBatch with Completed status and Scheduled Jobs on Nightly stale check with its next scheduled run time.
+
+#### Screenshot 5 — Is_Stale__c_Query_Results
+<img width="1920" height="929" alt="Day19_Is_Stale__c_Query_Results" src="https://github.com/user-attachments/assets/f74ce1ee-7776-4e3e-b19b-ea1590ea8370" />
+Shows the Query Editor results showing Applications with Is_Stale__c = true.
+
+### Bonus Challenge — Cron Expression
+
+`0 0 2 * * ?`
+
+Runs every day at 2 AM.
+
+Bonus — Every weekday at 7 AM:
+
+`0 0 7 ? * MON-FRI`
+
+### Key concepts
+- Batch Apex
+- Scheduled Apex
+- Database.Batchable
+- Database.QueryLocator
+- Schedulable
+- Cron expressions
+- Custom Metadata-driven business rules
+
+### Key takeaway
+Batch Apex allows large volumes of records to be processed in manageable transactions, while Scheduled Apex automates recurring background processes without requiring manual execution.
+
+---
 
