@@ -1135,3 +1135,68 @@ Salesforce can integrate with external systems through HTTP callouts. Using mock
 
 ---
 
+## Day 21 — Break-Fix Lab: The Job That Never Ran
+
+**Topic:** Apex Debugging, Null Handling and Batch Error Logging
+
+### Incident
+The nightly StaleApplicationBatch failed because the Default Recruiting Setting had an empty Stale_After_Days__c value.
+
+Calling `.intValue()` on the null value caused a NullPointerException in the batch start() method.
+
+### What I fixed
+- Reproduced the failure by clearing Stale After Days.
+- Inspected the failed execution in Setup → Apex Jobs.
+- Updated `RecruitingSettings.current()` to handle missing configuration values.
+- Added fallback values:
+  - Max Active Applications: 3
+  - Stale After Days: 14
+- Created a new in-memory Custom Metadata configuration object instead of modifying a read-only metadata record.
+- Updated `StaleApplicationBatch.finish()` to inspect AsyncApexJob.
+- Added Error_Log__c records when batch execution errors occur.
+- Successfully reran the batch.
+- Restored the Nightly stale check schedule.
+
+### Screenshots
+
+#### Screenshot 1 — Failure Reproduction  
+<img width="1920" height="587" alt="Day21_BatchFailure_Reproduction" src="https://github.com/user-attachments/assets/b8671d54-8a73-43bb-adcc-f00b682d7842" />
+Apex Jobs showing the failed batch and null-related error.
+
+#### Screenshot 2 — Configuration Fix  
+<img width="1920" height="903" alt="Day21_RecruitingSettings_Fallback" src="https://github.com/user-attachments/assets/eb388714-f8a6-4d7f-9ca2-00f80272283a" />
+RecruitingSettings.current() showing fallback values 3 and 14.
+
+#### Screenshot 3 — Error Logging  
+<img width="1920" height="1004" alt="Day21_Batch_Error_Logging" src="https://github.com/user-attachments/assets/ce4a4d83-01bd-42f5-b534-4fe67becf792" />
+StaleApplicationBatch.finish() showing AsyncApexJob and Error_Log__c insertion.
+
+#### Screenshot 4 — Successful Batch  
+<img width="1920" height="624" alt="Day21_Batch_Success" src="https://github.com/user-attachments/assets/53dfb3db-f5bb-4b24-9b1f-06e7e9e87d95" />
+Apex Jobs showing Completed and zero errors.
+
+#### Screenshot 5 — Scheduled Job  
+<img width="1920" height="794" alt="Day21_Nightly_Scheduled_Job" src="https://github.com/user-attachments/assets/d0fdca22-a28a-4e40-8ab2-cac2568fa065" />
+Scheduled Jobs showing Nightly stale check.
+
+### Bonus Challenge — TalentBridge Incident Note
+
+**What failed:** The nightly StaleApplicationBatch failed because Stale_After_Days__c was left blank, causing a null-pointer exception in the start() method.  
+**Why nobody noticed:** The batch failed before finish() executed, and there was no separate monitoring or notification for this start-phase failure.  
+**Prevention:** Added safe fallback values (3 and 14) in RecruitingSettings.current() and implemented AsyncApexJob-based error logging in StaleApplicationBatch.finish() for batch execution failures.  
+
+### Key Concepts Learned
+- Null handling in Apex
+- Safe navigation operator (`?.`)
+- Null coalescing operator (`??`)
+- Custom Metadata runtime behaviour
+- AsyncApexJob
+- Batch Apex error monitoring
+- Error logging
+- Scheduled Apex troubleshooting
+
+### Key Takeaway
+A reliable background process needs both defensive configuration handling and failure monitoring. A successful deployment is not enough; failures must be detectable and diagnosable.
+
+---
+
