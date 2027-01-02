@@ -1049,3 +1049,89 @@ Batch Apex allows large volumes of records to be processed in manageable transac
 
 ---
 
+## Day 20 — Talking to Other Systems
+
+**Topic:** HTTP Callouts, JSON Parsing and Apex Testing
+
+### Business Requirement
+
+Recruiters need to identify a Candidate's City and State using their six-digit Indian PIN code instead of relying entirely on manually entered location details.
+
+### What I implemented
+
+- Added PIN Code, City and State fields to the Candidate object.
+- Configured Remote Site Settings to allow Salesforce to communicate with the India Post API.
+- Created the `PinCodeService` Apex class.
+- Implemented HTTP GET callouts using `HttpRequest` and `HttpResponse`.
+- Parsed the external API's JSON response using `JSON.deserializeUntyped()`.
+- Retrieved District and State information from the API.
+- Updated Candidate location details using the returned information.
+- Created `PinCodeServiceTest` using `HttpCalloutMock`.
+- Tested both successful API responses and unknown PIN code scenarios.
+
+### API Endpoint
+
+`https://api.postalpincode.in/pincode/500081`
+
+### Example Result
+
+| Field | Returned Value |
+|---|---|
+| PIN Code | 500081 |
+| City / District | Hyderabad |
+| State | Telangana |
+
+### Testing
+
+**Success scenario:**
+- Mock HTTP response returns Hyderabad and Telangana.
+- Apex assertions verify both returned values.
+
+**Failure scenario:**
+- Mock HTTP response returns `PostOffice: null`.
+- `PinCodeException` is thrown for an unknown PIN code.
+
+### Screenshots
+
+#### Screenshot 1 — Candidate Fields  
+<img width="1920" height="868" alt="Day20_CandidateLocationFields" src="https://github.com/user-attachments/assets/489463a0-faa3-489d-8b0a-85317339793b" />
+Shows PIN Code, City and State field configurations.
+
+#### Screenshot 2 — Remote Site Settings  
+<img width="1920" height="698" alt="Day20_RemoteSiteSettings" src="https://github.com/user-attachments/assets/397e89af-be66-4b15-95d7-f85e4d3fd74a" />
+Shows PostalPinCode with the India Post API URL and Active checked.
+
+#### Screenshot 3 — PinCodeService Apex Class  
+<img width="1920" height="1040" alt="Day20_PinCodeService" src="https://github.com/user-attachments/assets/36163ebb-4734-42c4-b3e5-3648fe0ffbfe" />
+Shows Apex class showing HTTP request and JSON parsing. 
+
+#### Screenshot 4 — Successful API Callout  
+<img width="1920" height="869" alt="Day20_IndiaPostAPICallout" src="https://github.com/user-attachments/assets/040ef375-1f94-4b19-b323-6f1b5ecce0a0" />
+Shows Execute Anonymous code and Debug Log showing City and State.
+
+#### Screenshot 5 — Apex Test Results  
+<img width="33%" alt="Day20_PinCodeServiceTest1" src="https://github.com/user-attachments/assets/84cfd7ad-360c-4f95-bf66-f0cc2d6a160b" />
+<img width="33%" alt="Day20_PinCodeServiceTest2" src="https://github.com/user-attachments/assets/3d1f64b8-ea24-4f13-b871-a6154bbf2fa9" />
+<img width="33%" alt="Day20_PinCodeServiceTest3" src="https://github.com/user-attachments/assets/239edb0f-07cf-4253-88b7-089ce74a29d4" />
+Shows Both success and failure test methods passing. 
+
+### Bonus Learning — Named Credentials
+
+Named Credentials provide a secure and maintainable way to configure external endpoints and authentication separately from Apex code.
+They are particularly useful when integrating with services that require API keys, OAuth tokens or other credentials.
+
+### Key Concepts Learned
+- HTTP Callouts
+- HttpRequest and HttpResponse
+- JSON.deserializeUntyped()
+- Remote Site Settings
+- HttpCalloutMock
+- Test.setMock()
+- Apex exception handling
+- Named Credentials
+
+### Key Takeaway
+Salesforce can integrate with external systems through HTTP callouts. Using mock responses in Apex tests allows integration logic to be verified reliably without depending on external internet services.
+
+---
+
